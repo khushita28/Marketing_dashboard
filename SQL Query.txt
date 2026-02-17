@@ -1,0 +1,110 @@
+SELECT
+  DATE(date) AS date,
+  'Facebook' AS platform,
+
+  campaign_id,
+  campaign_name,
+
+  ad_set_id AS ad_group_id,
+  ad_set_name AS ad_group_name,
+
+  SAFE_CAST(impressions AS INT64) AS impressions,
+  SAFE_CAST(clicks AS INT64) AS clicks,
+  SAFE_CAST(spend AS NUMERIC) AS spend,
+  SAFE_CAST(conversions AS INT64) AS conversions,
+
+  SAFE_CAST(video_views AS INT64) AS video_views,
+  SAFE_CAST(engagement_rate AS FLOAT64) AS engagement_rate,
+  SAFE_CAST(reach AS INT64) AS reach,
+  SAFE_CAST(frequency AS FLOAT64) AS frequency,
+
+  CAST(NULL AS NUMERIC)AS conversion_value,
+  CAST(NULL AS FLOAT64)AS ctr,
+  CAST(NULL AS NUMERIC)AS avg_cpc,
+  CAST(NULL AS INT64)AS quality_score,
+  CAST(NULL AS FLOAT64)AS search_impression_share,
+
+  CAST(NULL AS INT64) AS video_watch_25,
+  CAST(NULL AS INT64) AS video_watch_50,
+  CAST(NULL AS INT64) AS video_watch_75,
+  CAST(NULL AS INT64) AS video_watch_100,
+  CAST(NULL AS INT64) AS likes,
+  CAST(NULL AS INT64) AS shares,
+  CAST(NULL AS INT64) AS comments
+FROM `project-4be7118f-ccd6-46ee-aa5.ads.facebook_ads`
+
+UNION ALL
+
+-- Google
+SELECT
+  DATE(date) AS date,
+  'Google' AS platform,
+
+  campaign_id,
+  campaign_name,
+
+  ad_group_id,
+  ad_group_name,
+
+  SAFE_CAST(impressions AS INT64) AS impressions,
+  SAFE_CAST(clicks AS INT64) AS clicks,
+  SAFE_CAST(cost AS NUMERIC) AS spend,
+  SAFE_CAST(conversions AS INT64) AS conversions,
+
+  CAST(NULL AS INT64) AS video_views,
+  CAST(NULL AS FLOAT64) AS engagement_rate,
+  CAST(NULL AS INT64) AS reach,
+  CAST(NULL AS FLOAT64) AS frequency,
+
+  SAFE_CAST(conversion_value AS NUMERIC) AS conversion_value,
+  SAFE_CAST(ctr AS FLOAT64) AS ctr,
+  SAFE_CAST(avg_cpc AS NUMERIC) AS avg_cpc,
+  SAFE_CAST(quality_score AS INT64) AS quality_score,
+  SAFE_CAST(search_impression_share AS FLOAT64)  AS search_impression_share,
+
+  CAST(NULL AS INT64) AS video_watch_25,
+  CAST(NULL AS INT64) AS video_watch_50,
+  CAST(NULL AS INT64) AS video_watch_75,
+  CAST(NULL AS INT64) AS video_watch_100,
+  CAST(NULL AS INT64) AS likes,
+  CAST(NULL AS INT64) AS shares,
+  CAST(NULL AS INT64) AS comments
+FROM `project-4be7118f-ccd6-46ee-aa5.ads.google_ads`
+
+UNION ALL
+
+-- TikTok
+SELECT
+  DATE(date) AS date,
+  'TikTok' AS platform,
+
+  campaign_id,
+  campaign_name,
+
+  adgroup_id AS ad_group_id,
+  adgroup_name AS ad_group_name,
+
+  SAFE_CAST(impressions AS INT64) AS impressions,
+  SAFE_CAST(clicks AS INT64) AS clicks,
+  SAFE_CAST(cost AS NUMERIC) AS spend,
+  SAFE_CAST(conversions AS INT64) AS conversions,
+
+  SAFE_CAST(video_views AS INT64) AS video_views,
+  CAST(NULL AS FLOAT64) AS engagement_rate,
+  CAST(NULL AS INT64)   AS reach,
+  CAST(NULL AS FLOAT64) AS frequency,
+
+  CAST(NULL AS NUMERIC) AS conversion_value,
+  CAST(NULL AS FLOAT64) AS ctr,
+  CAST(NULL AS NUMERIC) AS avg_cpc,
+  CAST(NULL AS INT64)   AS quality_score,
+  CAST(NULL AS FLOAT64) AS search_impression_share,
+
+  SAFE_CAST(video_watch_25  AS INT64) AS video_watch_25,
+  SAFE_CAST(video_watch_50  AS INT64) AS video_watch_50,
+  SAFE_CAST(video_watch_75  AS INT64) AS video_watch_75,
+  SAFE_CAST(video_watch_100 AS INT64) AS video_watch_100,
+  SAFE_CAST(likes AS INT64) AS likes,
+  SAFE_CAST(shares AS INT64) AS shares,
+  SAFE_CAST(comments AS INT64) AS comments
+FROM `project-4be7118f-ccd6-46ee-aa5.ads.tiktok_ads`;
